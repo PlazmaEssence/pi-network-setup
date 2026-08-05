@@ -1,0 +1,13 @@
+[Unit]
+Description=netsel Wi-Fi client/access-point state machine
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/netsel-netd.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

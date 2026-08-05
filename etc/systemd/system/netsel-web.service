@@ -1,0 +1,13 @@
+[Unit]
+Description=netsel port-80 network config UI
+After=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/netsel-web.py
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
